@@ -1,81 +1,122 @@
 ## Yes, I used LLM's to make an LLM to solve a problem AI absolutely should not solve :3
 ##### (So that means do not ask me how any of this works, I do not know, less than 5% of this is me)
+This just came about as a little joke during a machine learning lecture with friends, but I am very amused by the result~
+
+But I suppose if you do want something to take away from this, I guess it is also a bit of critique about how so many people start using AI for things that really do not need AI.
 
 
 # AI Calculator
 
-This small project provides a tiny LLM-based calculator that currently supports multiplication of integers. It includes:
+A tiny LLM-based calculator that supports basic arithmetic operations (addition and multiplication).
 
-- `src/tokenizer.py` — character-level tokenizer (each symbol is a token except whitespace)
-- `src/llm.py` — small causal transformer model and greedy generation
-- `src/train.py` — script to generate training data and train the model (run as module)
-- `src/cli.py` — command-line interactive calculator that queries the trained model (run as module)
+## Project Structure
+
+- `src/tokenizer.py` — Character-level tokenizer (each symbol is a token, whitespace ignored)
+- `src/llm.py` — Small causal transformer model with greedy generation
+- `src/generate_data.py` — Generate training data for arithmetic operations
+- `src/train.py` — Train the model on generated data
+- `src/cli.py` — Interactive command-line calculator interface
+- `models/` — Pre-trained models (addition, full, smoke)
+- `training data/` — Training datasets
 - `requirements.txt` — Python dependencies
 
-Quick start (Windows PowerShell):
+## Quick Start (Windows PowerShell)
 
-# 1. Setup
-- Create and activate a venv
+### 1. Setup Environment
+
+Create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-- Install a compatible torch wheel for your environment. For CPU-only, you can run:
+Install PyTorch (CPU version):
 
 ```powershell
 pip3 install torch torchvision
 ```
 
-- Then install the rest:
+Install remaining dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-# 2. Generate training data
+### 2. Use Pre-trained Models
+
+The repository includes pre-trained models. Run the CLI with any available model:
+
+```powershell
+python -m src.cli --model-dir models\addition
+python -m src.cli --model-dir models\full
+python -m src.cli --model-dir models\smoke
+```
+
+Type arithmetic expressions like `12*34` or `45+67` and press Enter to get results.
+
+### 3. Generate Custom Training Data
+
+Generate multiplication examples:
 
 ```powershell
 python -m src.generate_data --n-samples 1000 --max-digits 3 --out-file data.txt
 ```
 
-Open `data.txt` in a text editor to inspect or modify the examples. Each line is an example like `12*34=408<EOS>`.
-
-# 3. Train using the generated file (auto-add any unknown tokens found in the data):
+Generate addition examples:
 
 ```powershell
-python -m src.train --data-file data.txt --auto-add-tokens --epochs 5 --out-dir model
+python -m src.generate_data --operation addition --n-samples 1000 --max-digits 3 --out-file data.txt
 ```
 
-# 4. Continue training from an existing model (transfer learning):
+Each line follows the format: `12*34=408<EOS>` or `12+34=46<EOS>`
+
+### 4. Train a New Model
+
+Train from scratch with auto-discovery of tokens:
 
 ```powershell
-python -m src.train --data-file additional_data.txt --auto-add-tokens --epochs 3 --from-model model --out-dir model_v2
+python -m src.train --data-file data.txt --auto-add-tokens --epochs 5 --out-dir my_model
 ```
 
-This loads the pre-trained model from `models/model/` and continues training with new data. The architecture parameters from the original model are preserved.
-
-# 5. Run the CLI
+Continue training from an existing model (transfer learning):
 
 ```powershell
-python -m src.cli --model-dir model
+python -m src.train --data-file additional_data.txt --auto-add-tokens --epochs 3 --from-model models\addition --out-dir my_model_v2
 ```
 
-Example quick workflow (generate 1000 samples, train 5 epochs):
+### 5. Complete Workflow Example
+
+Train a custom model from scratch:
 
 ```powershell
-python -m src.generate_data --n-samples 1000 --out-file data.txt
-python -m src.train --data-file data.txt --auto-add-tokens --epochs 5 --out-dir model
-python -m src.cli --model-dir model
+python -m src.generate_data --n-samples 1000 --max-digits 3 --out-file my_data.txt
+python -m src.train --data-file my_data.txt --auto-add-tokens --epochs 5 --out-dir my_custom_model
+python -m src.cli --model-dir my_custom_model
 ```
 
-Type expressions like `12*34` and the AI will respond with the product.
+## Features
 
-Notes and extension ideas
+- **Character-level tokenization**: Each digit and operator is treated as a separate token
+- **Auto-token discovery**: Automatically adds unknown tokens found in training data
+- **Transfer learning**: Continue training from existing models
+- **Interactive CLI**: User-friendly command-line interface with token validation
+- **Pre-trained models**: Ready-to-use models for immediate testing
 
-- Tokenizer treats each character (digits, operators) as a separate token and ignores whitespace. Unknown characters will now prompt you in the CLI to either add them to the tokenizer or cancel the query.
-- The dataset currently generates examples like `12*34=408<EOS>` and the model learns to complete after `=`.
-- You can extend to other operators, floating point numbers, or improve tokenizer/model size.
+## Technical Details
 
-If you want, I can run a quick local syntax check or small training run to verify everything; tell me if I should proceed.
+- **Architecture**: Causal transformer with configurable depth and attention heads
+- **Training**: Cross-entropy loss with Adam optimizer
+- **Generation**: Greedy decoding with maximum sequence length limit
+- **Token handling**: Dynamic tokenizer that can expand vocabulary as needed
+
+## Limitations & Extensions
+
+- Currently supports single-operation expressions (e.g., `12*34`, `45+67`)
+- Does not handle multi-step expressions (e.g., `12+34*56`)
+- Can be extended to support:
+  - Division and subtraction
+  - Floating-point numbers
+  - Parentheses and order of operations
+  - Larger digit ranges
+  - Different tokenization strategies
