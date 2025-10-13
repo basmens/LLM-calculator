@@ -1,0 +1,106 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Generate Smoke Data",
+            "type": "python",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "module": "src.generate_data",
+            "args": [
+                "--n-samples",
+                "1000",
+                "--max-digits",
+                "1",
+                "--out-file",
+                "smoke.txt"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Generate Full Data",
+            "type": "python",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "module": "src.generate_data",
+            "args": [
+                "--n-samples",
+                "25000",
+                "--max-digits",
+                "4",
+                "--out-file",
+                "full.txt"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Train Smoke",
+            "type": "python",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "module": "src.train",
+            "args": [
+                "--data-file",
+                "smoke.txt",
+                "--auto-add-tokens",
+                "--epochs",
+                "3",
+                "--batch-size",
+                "32",
+                "--n-layer",
+                "4",
+                "--n-head",
+                "4",
+                "--n-embd",
+                "64",
+                "--out-dir",
+                "smoke"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Train Full",
+            "type": "python",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "module": "src.train",
+            "args": [
+                "--data-file",
+                "full.txt",
+                "--auto-add-tokens",
+                "--epochs",
+                "25",
+                "--batch-size",
+                "256",
+                "--n-layer",
+                "8",
+                "--n-head",
+                "16",
+                "--n-embd",
+                "128",
+                "--out-dir",
+                "full",
+                "--from-model",
+                "addition"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Run CLI",
+            "type": "python",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "module": "src.cli",
+            "args": [
+                "--model-dir",
+                "model"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}

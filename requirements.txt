@@ -1,0 +1,8 @@
+torch
+tqdm
+numpy
+click
+
+# Note: On Windows it's often more reliable to install torch using the
+# official PyTorch wheel index. For CPU-only installs use:
+# pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
