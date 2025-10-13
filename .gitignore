@@ -29,12 +29,6 @@ ENV/
 env/
 .virtualenv
 
-# PyTorch Models
-models/
-*.pt
-*.pth
-*.ckpt
-
 # Training Data (optional - uncomment if you want to track training data)
 # training data/
 

@@ -49,7 +49,6 @@ The repository includes pre-trained models. Run the CLI with any available model
 
 ```powershell
 python -m src.cli --model-dir models\addition
-python -m src.cli --model-dir models\full
 python -m src.cli --model-dir models\smoke
 ```
 

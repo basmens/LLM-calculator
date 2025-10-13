@@ -1,0 +1,8 @@
+{
+  "vocab_size": 20,
+  "n_layer": 8,
+  "n_head": 16,
+  "n_embd": 128,
+  "block_size": 64,
+  "dropout": 0.1
+}
