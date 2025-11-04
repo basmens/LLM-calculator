@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: addition-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: addition-worker
+  template:
+    metadata:
+      labels:
+        app: addition-worker
+    spec:
+      containers:
+        - name: addition-worker
+          image: ghcr.io/YOUR_ORG/llm-calculator-addition:latest
+          command: ["python", "worker.py"]
+          env:
+            - name: REDIS_URL
+              value: "redis://redis:6379/0"
+            - name: NATS_URL
+              value: "nats://nats:4222"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

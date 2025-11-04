@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tokenizer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tokenizer
+  template:
+    metadata:
+      labels:
+        app: tokenizer
+    spec:
+      containers:
+        - name: tokenizer
+          image: ghcr.io/YOUR_ORG/llm-calculator-tokenizer:latest
+          ports:
+            - containerPort: 8000
