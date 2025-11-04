@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "llm-calculator.fullname" . | default "llm-calculator" }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "llm-calculator.fullname" . | default "llm-calculator" }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "llm-calculator.fullname" . | default "llm-calculator" }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.service.port }}

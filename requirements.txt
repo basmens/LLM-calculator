@@ -3,6 +3,16 @@ tqdm
 numpy
 click
 
+# Web + testing deps for microservice prototype
+fastapi
+uvicorn[standard]
+pydantic
+pytest
+httpx
+nats-py
+redis>=4.6.0
+prometheus-client
+
 # Note: On Windows it's often more reliable to install torch using the
 # official PyTorch wheel index. For CPU-only installs use:
 # pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision

@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  nats:
+    image: nats:latest
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  addition_http:
+    build:
+      context: .
+      dockerfile: services/addition/Dockerfile
+    depends_on:
+      - nats
+    ports:
+      - "8000:8000"
+
+  addition_worker:
+    build:
+      context: .
+      dockerfile: services/addition/Dockerfile
+    depends_on:
+      - nats
+      - redis
+    environment:
+      - NATS_URL=nats://nats:4222
+      - REDIS_URL=redis://redis:6379/0
+    command: ["python", "worker.py"]
+
+  tokenizer:
+    build:
+      context: .
+      dockerfile: services/tokenizer/Dockerfile
+    ports:
+      - "8001:8000"

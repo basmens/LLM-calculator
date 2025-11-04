@@ -1,0 +1,4 @@
+apiVersion: v2
+name: llm-calculator
+version: 0.1.0
+description: Helm chart for LLM-calculator microservices (skeleton)
